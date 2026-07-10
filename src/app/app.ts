@@ -1,5 +1,5 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component, OnInit } from '@angular/core';
+import { Router, RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
@@ -8,5 +8,18 @@ import { RouterOutlet } from '@angular/router';
   styleUrl: './app.css'
 })
 export class App {
-  protected readonly title = signal('dairy-farm-app');
+  protected menuItems = [
+    { id: 'lipovka', label: 'Lipovka Farm', route: '/lipovka' },
+    { id: 'mzhf', label: 'MZhF Farm', route: '/mzhf' },
+    { id: 'help', label: 'Help', route: '/help' }
+  ];
+  activeRoute = '/lipovka';
+
+  constructor(private router: Router) {
+    this.activeRoute = '/lipovka';
+  }
+
+  navigate(route: string): void {
+    this.router.navigate([route]);
+  }
 }
