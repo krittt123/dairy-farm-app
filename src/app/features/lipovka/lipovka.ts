@@ -1,11 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { MatTableModule } from '@angular/material/table';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { DatePipe } from '@angular/common';
 import { Cow, COW_STATUS_LABELS, CowStatus } from '../../core/models/cow.model';
-import { SAMPLE_COWS } from '../../core/models/cow-data';
+import { CowService } from '../../core/services/cow.service';
 
 @Component({
   selector: 'app-lipovka',
@@ -13,7 +13,7 @@ import { SAMPLE_COWS } from '../../core/models/cow-data';
   templateUrl: './lipovka.html',
   styleUrl: './lipovka.css',
 })
-export class Lipovka {
+export class Lipovka implements OnInit {
   displayedColumns: string[] = [
     'number',
     'name',
@@ -25,7 +25,17 @@ export class Lipovka {
     'actions',
   ];
 
-  dataSource: Cow[] = SAMPLE_COWS;
+  dataSource: Cow[] = [];
+
+  constructor(private cowService: CowService) {}
+
+  ngOnInit(): void {
+    this.cowService.getEligibleForMilking().subscribe({
+      next: (data: Cow[]) => {
+        this.dataSource = data;
+      }
+    });
+  }
 
   getStatusLabel(status: CowStatus): string {
     return COW_STATUS_LABELS[status] || status;
