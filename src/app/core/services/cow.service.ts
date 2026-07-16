@@ -7,7 +7,7 @@ import { Cow } from '../models/cow.model';
   providedIn: 'root'
 })
 export class CowService {
-  private baseUrl = '/api/v1';
+  private baseUrl = 'http://localhost:3000/api/v1';
 
   constructor(private http: HttpClient) {}
 
@@ -21,14 +21,6 @@ export class CowService {
    */
   getForInsemination(): Observable<Cow[]> {
     return this.http.get<Cow[]>(`${this.baseUrl}/cows/for-insemination`);
-  }
-
-  /**
-   * Get cows eligible for insemination (legacy endpoint)
-   * GET /api/for-insemination
-   */
-  getLegacyForInsemination(): Observable<Cow[]> {
-    return this.http.get<Cow[]>('/api/for-insemination');
   }
 
   /**
