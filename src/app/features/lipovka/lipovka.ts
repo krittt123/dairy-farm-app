@@ -4,7 +4,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { DatePipe } from '@angular/common';
-import { Cow, COW_STATUS_LABELS, CowStatus } from '../../core/models/cow.model';
+import { Cow } from '../../core/models/cow.model';
 import { CowService } from '../../core/services/cow.service';
 
 @Component({
@@ -15,13 +15,15 @@ import { CowService } from '../../core/services/cow.service';
 })
 export class Lipovka implements OnInit {
   displayedColumns: string[] = [
-    'number',
+    'invNumber',
     'name',
-    'dateOfBirth',
-    'inseminationDate',
-    'calvingDate',
-    'status',
-    'assignedWorker',
+    'dob',
+    'breed',
+    'currentGroupId',
+    'isActive',
+    'cullDate',
+    'cullReason',
+    'createdAt',
     'actions',
   ];
 
@@ -35,10 +37,6 @@ export class Lipovka implements OnInit {
         this.dataSource = data;
       }
     });
-  }
-
-  getStatusLabel(status: CowStatus): string {
-    return COW_STATUS_LABELS[status] || status;
   }
 
   editCow(cow: Cow): void {

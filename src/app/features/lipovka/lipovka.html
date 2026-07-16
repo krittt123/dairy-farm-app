@@ -1,44 +1,56 @@
 <mat-table [dataSource]="dataSource" class="mat-elevation-z8">
-  <!-- Number Column -->
-  <ng-container matColumnDef="number">
-    <mat-header-cell *matHeaderCellDef>Number</mat-header-cell>
-    <mat-cell *matCellDef="let cow">{{ cow.number }}</mat-cell>
+  <!-- Inventory Number Column -->
+  <ng-container matColumnDef="invNumber">
+    <mat-header-cell *matHeaderCellDef>Inv. Number</mat-header-cell>
+    <mat-cell *matCellDef="let cow">{{ cow.invNumber }}</mat-cell>
   </ng-container>
 
   <!-- Name Column -->
   <ng-container matColumnDef="name">
     <mat-header-cell *matHeaderCellDef>Name</mat-header-cell>
-    <mat-cell *matCellDef="let cow">{{ cow.name }}</mat-cell>
+    <mat-cell *matCellDef="let cow">{{ cow.name || '-' }}</mat-cell>
   </ng-container>
 
   <!-- Date of Birth Column -->
-  <ng-container matColumnDef="dateOfBirth">
+  <ng-container matColumnDef="dob">
     <mat-header-cell *matHeaderCellDef>Date of Birth</mat-header-cell>
-    <mat-cell *matCellDef="let cow">{{ cow.dateOfBirth | date:'yyyy-MM-dd' }}</mat-cell>
+    <mat-cell *matCellDef="let cow">{{ cow.dob | date:'yyyy-MM-dd' }}</mat-cell>
   </ng-container>
 
-  <!-- Insemination Date Column -->
-  <ng-container matColumnDef="inseminationDate">
-    <mat-header-cell *matHeaderCellDef>Insemination Date</mat-header-cell>
-    <mat-cell *matCellDef="let cow">{{ cow.inseminationDate ? (cow.inseminationDate | date:'yyyy-MM-dd') : '-' }}</mat-cell>
+  <!-- Breed Column -->
+  <ng-container matColumnDef="breed">
+    <mat-header-cell *matHeaderCellDef>Breed</mat-header-cell>
+    <mat-cell *matCellDef="let cow">{{ cow.breed || '-' }}</mat-cell>
   </ng-container>
 
-  <!-- Calving Date Column -->
-  <ng-container matColumnDef="calvingDate">
-    <mat-header-cell *matHeaderCellDef>Calving Date</mat-header-cell>
-    <mat-cell *matCellDef="let cow">{{ cow.calvingDate ? (cow.calvingDate | date:'yyyy-MM-dd') : '-' }}</mat-cell>
+  <!-- Current Group Column -->
+  <ng-container matColumnDef="currentGroupId">
+    <mat-header-cell *matHeaderCellDef>Group ID</mat-header-cell>
+    <mat-cell *matCellDef="let cow">{{ cow.currentGroupId || '-' }}</mat-cell>
   </ng-container>
 
-  <!-- Current Status Column -->
-  <ng-container matColumnDef="status">
-    <mat-header-cell *matHeaderCellDef>Current Status</mat-header-cell>
-    <mat-cell *matCellDef="let cow">{{ getStatusLabel(cow.status) }}</mat-cell>
+  <!-- Active Status Column -->
+  <ng-container matColumnDef="isActive">
+    <mat-header-cell *matHeaderCellDef>Status</mat-header-cell>
+    <mat-cell *matCellDef="let cow">{{ cow.isActive ? 'Active' : 'Inactive' }}</mat-cell>
   </ng-container>
 
-  <!-- Assigned Worker Column -->
-  <ng-container matColumnDef="assignedWorker">
-    <mat-header-cell *matHeaderCellDef>Assigned Worker</mat-header-cell>
-    <mat-cell *matCellDef="let cow">{{ cow.assignedWorker }}</mat-cell>
+  <!-- Cull Date Column -->
+  <ng-container matColumnDef="cullDate">
+    <mat-header-cell *matHeaderCellDef>Cull Date</mat-header-cell>
+    <mat-cell *matCellDef="let cow">{{ cow.cullDate ? (cow.cullDate | date:'yyyy-MM-dd') : '-' }}</mat-cell>
+  </ng-container>
+
+  <!-- Cull Reason Column -->
+  <ng-container matColumnDef="cullReason">
+    <mat-header-cell *matHeaderCellDef>Cull Reason</mat-header-cell>
+    <mat-cell *matCellDef="let cow">{{ cow.cullReason || '-' }}</mat-cell>
+  </ng-container>
+
+  <!-- Created At Column -->
+  <ng-container matColumnDef="createdAt">
+    <mat-header-cell *matHeaderCellDef>Created</mat-header-cell>
+    <mat-cell *matCellDef="let cow">{{ cow.createdAt ? (cow.createdAt | date:'yyyy-MM-dd HH:mm') : '-' }}</mat-cell>
   </ng-container>
 
   <!-- Actions Column -->
