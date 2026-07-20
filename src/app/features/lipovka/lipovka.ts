@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { MatTableModule } from '@angular/material/table';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
@@ -12,6 +12,7 @@ import { CowService } from '../../core/services/cow.service';
   imports: [MatTableModule, MatIconModule, MatButtonModule, MatTooltipModule, DatePipe],
   templateUrl: './lipovka.html',
   styleUrl: './lipovka.css',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Lipovka implements OnInit {
   displayedColumns: string[] = [
@@ -29,12 +30,28 @@ export class Lipovka implements OnInit {
 
   dataSource: Cow[] = [];
 
-  constructor(private cowService: CowService) {}
+  constructor(private cowService: CowService, private cdr: ChangeDetectorRef) {}
+
+  private mapApiCowToModel(apiData: any): Cow {
+    return {
+      id: apiData.id,
+      invNumber: apiData.inv_number,
+      name: apiData.name,
+      dob: new Date(apiData.dob),
+      breed: apiData.breed,
+      currentGroupId: apiData.current_group_id,
+      isActive: apiData.is_active,
+      cullDate: apiData.cull_date ? new Date(apiData.cull_date) : null,
+      cullReason: apiData.cull_reason,
+      createdAt: apiData.created_at ? new Date(apiData.created_at) : undefined,
+    };
+  }
 
   ngOnInit(): void {
     this.cowService.getEligibleForMilking().subscribe({
-      next: (data: Cow[]) => {
-        this.dataSource = data;
+      next: (data: any) => {
+        this.dataSource = (data.data || []).map((item: any) => this.mapApiCowToModel(item));
+        this.cdr.detectChanges();
       }
     });
   }

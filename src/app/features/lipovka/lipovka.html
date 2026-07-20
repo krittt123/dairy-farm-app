@@ -1,4 +1,4 @@
-<mat-table [dataSource]="dataSource" class="mat-elevation-z8">
+<table mat-table [dataSource]="dataSource" class="mat-elevation-z8">
   <!-- Inventory Number Column -->
   <ng-container matColumnDef="invNumber">
     <mat-header-cell *matHeaderCellDef>Inv. Number</mat-header-cell>
@@ -50,7 +50,7 @@
   <!-- Created At Column -->
   <ng-container matColumnDef="createdAt">
     <mat-header-cell *matHeaderCellDef>Created</mat-header-cell>
-    <mat-cell *matCellDef="let cow">{{ cow.createdAt ? (cow.createdAt | date:'yyyy-MM-dd HH:mm') : '-' }}</mat-cell>
+    <mat-cell *matCellDef="let cow">{{ cow.createdAt + 3 ? (cow.createdAt | date:'yyyy-MM-dd HH:mm') : '-' }}</mat-cell>
   </ng-container>
 
   <!-- Actions Column -->
@@ -68,4 +68,4 @@
 
   <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
   <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
-</mat-table>
+</table>
