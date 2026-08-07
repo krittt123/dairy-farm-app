@@ -26,8 +26,8 @@ export class Lipovka implements OnInit {
     'cullDate',
     'cullReason',
     'createdAt',
-    'actions0',
-    'actions',
+    // 'actions0',
+    // 'actions',
   ];
 
   dataSource: Cow[] = [];
