@@ -46,3 +46,40 @@ a.mat-list-item span {
   color: white !important;
   font-weight: bold;
 }
+
+mat-expansion-panel.menu-expansion-panel {
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+mat-expansion-panel.menu-expansion-panel ::ng-deep .mdc-list-item,
+mat-expansion-panel.menu-expansion-panel ::ng-deep .mat-mdx-menu-item {
+  color: white !important;
+}
+
+mat-expansion-panel-header.menu-expansion-panel-header {
+  color: white !important;
+  padding: 8px 16px;
+}
+
+mat-expansion-panel-header.menu-expansion-panel-header:hover {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+mat-expansion-panel-header.menu-expansion-panel-header.mat-expanded,
+mat-expansion-panel-header.menu-expansion-panel-header[aria-expanded="true"] {
+  background-color: rgba(255, 255, 255, 0.15) !important;
+}
+
+mat-expansion-panel.menu-expansion-panel ::ng-deep a.mat-list-item:hover {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+mat-expansion-panel.menu-expansion-panel ::ng-deep .mdc-list-item__primary-text {
+  color: white !important;
+}
+
+mat-icon[matListItemIcon] {
+  color: white;
+}

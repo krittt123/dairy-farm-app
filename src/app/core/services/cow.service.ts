@@ -7,7 +7,8 @@ import { Cow } from '../models/cow.model';
   providedIn: 'root'
 })
 export class CowService {
-  private baseUrl = 'http://localhost:3000/api/v1';
+  // private baseUrl = 'http://localhost:3000/api/v1';
+  private baseUrl = 'http://192.168.0.6:3000/api/v1';
 
   constructor(private http: HttpClient) {}
 
