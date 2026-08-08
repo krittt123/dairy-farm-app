@@ -5,6 +5,8 @@ import { UnderDevelopmentComponent } from './shared/under-development/under-deve
 export const routes: Routes = [
   { path: '', redirectTo: 'lipovka', pathMatch: 'full' },
   { path: 'lipovka', component: Lipovka },
+  { path: 'lipovka/milk', component: UnderDevelopmentComponent },
+  { path: 'lipovka/sick', component: UnderDevelopmentComponent },
   { path: 'mzhf', component: UnderDevelopmentComponent },
   { path: 'help', component: UnderDevelopmentComponent },
   { path: '**', redirectTo: 'lipovka', pathMatch: 'full' },
